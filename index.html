@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syariah Group – Busana Muslim Pilihan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <!-- Google Sheets via Apps Script – no server needed -->
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <span class="logo-arabic">بسم الله</span>
+        <span class="logo-brand">Syariah Group</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#cara-order">Cara Order</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <button class="nav-cart" id="cartBtn" aria-label="Keranjang">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#hero">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#cara-order">Cara Order</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════ HERO ════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-ornament top-left"></div>
+    <div class="hero-ornament top-right"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">Koleksi Busana Muslim Terkini</p>
+      <h1 class="hero-title">Tampil Elegan,<br /><em>Tetap Syar'i</em></h1>
+      <p class="hero-sub">Kualitas premium, harga terjangkau. Dikirim ke seluruh Indonesia.</p>
+      <div class="hero-cta">
+        <a href="#produk" class="btn-primary">Lihat Koleksi</a>
+        <a href="#cara-order" class="btn-outline">Cara Order</a>
+      </div>
+    </div>
+    <div class="hero-pattern"></div>
+  </section>
+
+  <!-- ════════════════════════════ KEUNGGULAN ══════════════════════════════ -->
+  <section id="keunggulan">
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">✦</span>
+        <h3>Bahan Premium</h3>
+        <p>Material pilihan yang nyaman, adem, dan tahan lama.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✦</span>
+        <h3>100% Syar'i</h3>
+        <p>Desain mengikuti kaidah busana muslimah yang benar.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✦</span>
+        <h3>Pengiriman Cepat</h3>
+        <p>Proses 1×24 jam, kirim ke seluruh Indonesia.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✦</span>
+        <h3>Harga Terjangkau</h3>
+        <p>Busana berkualitas dengan harga yang bersahabat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ PRODUK ════════════════════════════════ -->
+  <section id="produk">
+    <div class="section-header">
+      <p class="section-label">Koleksi Terbaru</p>
+      <h2 class="section-title">Pilihan Busana Muslim</h2>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="gamis">Gamis</button>
+      <button class="filter-btn" data-filter="tunik">Tunik</button>
+      <button class="filter-btn" data-filter="hijab">Hijab</button>
+      <button class="filter-btn" data-filter="set">Set</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Diisi oleh JS -->
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ CARA ORDER ══════════════════════════════ -->
+  <section id="cara-order">
+    <div class="section-header">
+      <p class="section-label">Mudah & Cepat</p>
+      <h2 class="section-title">Cara Order</h2>
+    </div>
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Pilih Produk</h3>
+        <p>Telusuri koleksi kami dan pilih produk yang Anda suka. Tambahkan ke keranjang.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Isi Data</h3>
+        <p>Isi nama, alamat lengkap, nomor HP, dan pilih ukuran.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Bayar</h3>
+        <p>Transfer via QRIS, GoPay, atau OVO. Kirim bukti bayar ke WhatsApp kami.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Dikirim</h3>
+        <p>Pesanan diproses dan dikirim dalam 1×24 jam setelah pembayaran dikonfirmasi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ KERANJANG / CHECKOUT PANEL ════════════════════ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>🛒 Keranjang Belanja</h3>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Keranjang masih kosong.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">Rp 0</span>
+      </div>
+      <button class="btn-primary full-width" id="checkoutBtn">Lanjut ke Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════ MODAL CHECKOUT ══════════════════════════════ -->
+  <div class="modal-overlay" id="checkoutOverlay">
+    <div class="modal" id="checkoutModal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h2 class="modal-title">Form Pemesanan</h2>
+
+      <div class="modal-body">
+        <!-- Ringkasan Order -->
+        <div class="order-summary" id="orderSummary"></div>
+
+        <!-- Form -->
+        <div class="form-section">
+          <h3>Data Penerima</h3>
+          <div class="form-group">
+            <label for="custName">Nama Lengkap *</label>
+            <input type="text" id="custName" placeholder="Nama sesuai identitas" />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">No. WhatsApp *</label>
+            <input type="tel" id="custPhone" placeholder="08xxxxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label for="custAddress">Alamat Lengkap *</label>
+            <textarea id="custAddress" rows="3" placeholder="Jl. ..., Kelurahan, Kecamatan, Kota, Kode Pos"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="custNote">Catatan (opsional)</label>
+            <input type="text" id="custNote" placeholder="Warna, ukuran spesifik, dll." />
+          </div>
+        </div>
+
+        <!-- Pembayaran -->
+        <div class="form-section">
+          <h3>Metode Pembayaran</h3>
+          <div class="payment-options">
+            <label class="payment-card">
+              <input type="radio" name="payment" value="QRIS" checked />
+              <span class="payment-label">
+                <span class="payment-icon">⬛</span>
+                <span>QRIS<br /><small>Scan QR dari semua e-wallet</small></span>
+              </span>
+            </label>
+            <label class="payment-card">
+              <input type="radio" name="payment" value="GoPay" />
+              <span class="payment-label">
+                <span class="payment-icon">🟢</span>
+                <span>GoPay<br /><small>Transfer ke nomor GoPay</small></span>
+              </span>
+            </label>
+            <label class="payment-card">
+              <input type="radio" name="payment" value="OVO" />
+              <span class="payment-label">
+                <span class="payment-icon">🟣</span>
+                <span>OVO<br /><small>Transfer ke nomor OVO</small></span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Instruksi Bayar -->
+          <div class="payment-info" id="paymentInfo">
+            <p id="paymentInstruction">Scan QRIS di bawah ini untuk melakukan pembayaran:</p>
+            <div class="qris-placeholder" id="qrisBox">
+              <!-- Ganti src dengan gambar QRIS asli Anda -->
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SyariahGroup-Payment&color=1a472a" alt="QRIS Syariah Group" class="qris-img" />
+              <p class="qris-note">Nomor rekening / akun: <strong id="paymentAccount">Scan QRIS di atas</strong></p>
+            </div>
+            <p class="payment-reminder">⚠️ Setelah bayar, kirim bukti transfer ke WhatsApp kami.</p>
+          </div>
+        </div>
+
+        <button class="btn-primary full-width" id="submitOrderBtn">
+          Konfirmasi Pesanan
+        </button>
+        <p class="modal-tos">Dengan memesan, Anda menyetujui syarat & ketentuan Syariah Group.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════ MODAL SUKSES ════════════════════════════════ -->
+  <div class="modal-overlay" id="successOverlay">
+    <div class="modal modal-success">
+      <div class="success-icon">✓</div>
+      <h2>Pesanan Diterima!</h2>
+      <p>Terima kasih, <strong id="successName"></strong>! Pesanan Anda telah tercatat.</p>
+      <p>Tim kami akan segera menghubungi Anda via WhatsApp untuk konfirmasi pembayaran.</p>
+      <p class="success-id">ID Pesanan: <strong id="successOrderId"></strong></p>
+      <a id="waConfirmBtn" href="#" target="_blank" class="btn-primary" style="display:inline-block;margin-top:1rem;">
+        💬 Konfirmasi via WhatsApp
+      </a>
+      <button class="btn-outline" style="margin-top:.75rem" id="closeSuccessBtn">Tutup</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ KONTAK ════════════════════════════════ -->
+  <section id="kontak">
+    <div class="kontak-inner">
+      <div class="kontak-text">
+        <p class="section-label">Hubungi Kami</p>
+        <h2 class="section-title">Ada Pertanyaan?</h2>
+        <p>Kami siap membantu Anda setiap hari pukul 08.00–21.00 WIB.</p>
+        <div class="kontak-links">
+          <!-- Ganti nomor WhatsApp di bawah -->
+          <a href="https://wa.me/6281234567890" target="_blank" class="kontak-btn wa">
+            💬 WhatsApp Kami
+          </a>
+          <a href="https://instagram.com/syariahgroup" target="_blank" class="kontak-btn ig">
+            📸 Instagram
+          </a>
+        </div>
+      </div>
+      <div class="kontak-box">
+        <div class="kontak-info-item">📍 Malang, Jawa Timur</div>
+        <div class="kontak-info-item">📱 0812-3456-7890</div>
+        <div class="kontak-info-item">🕌 Senin – Sabtu, 08.00–21.00</div>
+        <div class="kontak-info-item">📦 Kirim ke seluruh Indonesia</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════ FOOTER ══════════════════════════════════ -->
+  <footer>
+    <p class="footer-arabic">بارك الله فيكم</p>
+    <p class="footer-brand">Syariah Group</p>
+    <p class="footer-copy">© 2025 Syariah Group. Semua hak dilindungi.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
